@@ -1,0 +1,12 @@
+# Kidney Guard Backend Dependencies
+# Note: SQLAlchemy is intentionally excluded as built-in sqlite3 is used for scan history.
+
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+ultralytics>=8.1.0
+torch>=2.2.0
+torchvision>=0.17.0
+Pillow>=10.2.0
+python-multipart>=0.0.9
+reportlab>=4.1.0
+pydantic>=2.6.0
