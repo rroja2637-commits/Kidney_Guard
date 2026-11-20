@@ -7,10 +7,21 @@ Executes genuine model inference without fabricated bounding boxes or simulated 
 from pathlib import Path
 from typing import Dict, Any, Optional
 from PIL import Image
+import os
 import time
 import logging
 
+# Disable Ultralytics background network sync/checks for fast offline execution
+os.environ["YOLO_VERBOSE"] = "False"
+os.environ["ULTRALYTICS_AUTO_INSTALL"] = "0"
+
 from ultralytics import YOLO
+
+try:
+    from ultralytics import settings
+    settings.update({"sync": False, "checks": False})
+except Exception:
+    pass
 
 logger = logging.getLogger("kidney_guard")
 

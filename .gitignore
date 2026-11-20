@@ -1,87 +1,72 @@
-# Byte-compiled / optimized / DLL files
+﻿# Python
 __pycache__/
 *.py[cod]
-*$py.class
-
-# C extensions
-*.so
-
-# Distribution / packaging
+*.pyd
 .Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
 
-# Virtual Environments
-venv/
+# Virtual environment
 .venv/
+venv/
 env/
-ENV/
-env.bak/
-venv.bak/
 
-# Environment Variables & Secrets
+# Environment secrets
 .env
-.env.local
-*.env
+.env.*
+!.env.example
 
-# IDEs and Editors
+# Dataset
+dataset/
+datasets/
+data/raw/
+data/processed/
+
+# Temporary files
+*.log
+logs/
+temp/
+tmp/
+
+# IDE
 .vscode/
 .idea/
-*.swp
-*.swo
-*~
 
-# Operating System Files
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
+# OS
 .DS_Store
-._*
+Thumbs.db
+desktop.ini
 
-# Jupyter / Google Colab Checkpoints
+# Cloudflare executable
+cloudflared.exe
+
+# Python testing/cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/*
 
-# Ultralytics / YOLO Outputs & Weights
+# Model training outputs
 runs/
-*.pt
-!backend/model/clean_best.pt
-*.onnx
-*.torchscript
-*.engine
+wandb/
 
-# Datasets and Archives (Exclude large image files & archives from git tracking)
-*.zip
-*.tar
-*.tar.gz
-*.rar
-dataset/raw/*
-!dataset/raw/.gitkeep
-dataset/processed/*
-!dataset/processed/.gitkeep
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
 
-# Database & Uploads
-backend/*.db
-backend/*.sqlite
-backend/*.sqlite3
-backend/uploads/*
-!backend/uploads/.gitkeep
+# Uploaded CT scans and generated images
+backend/uploads/
 
-# Logs and Metrics
+# Old project backup
+backup_pre_implementation/
+
+# YOLO training outputs
+runs/
+wandb/
+
+# Temporary generated files
 *.log
+
+# Pretrained training-only weights
+model/yolov8n.pt

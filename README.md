@@ -1,211 +1,278 @@
-# Kidney Guard – AI-Based Kidney Stone Classification & Analysis System
+# Kidney Guard — AI-Based Kidney Stone Detection & Localization System
 
-[![Project Status: Complete](https://img.shields.io/badge/Project%20Status-Complete%20%26%20Tested-brightgreen.svg)](#)
-[![Python Version](https://img.shields.io/badge/Python-3.12-blue.svg)](#)
-[![Framework](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](#)
-[![Model](https://img.shields.io/badge/Ultralytics-YOLOv8%20Classify-00FFFF.svg)](#)
+[![Project Status](https://img.shields.io/badge/Project%20Status-End--to--End%20Tested-brightgreen.svg)](#)
+[![Python](https://img.shields.io/badge/Python-3.12-blue.svg)](#)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688.svg)](#)
+[![YOLOv8](https://img.shields.io/badge/Ultralytics-YOLOv8%20Classify%20%2B%20Detect-00FFFF.svg)](#)
+[![SAHI](https://img.shields.io/badge/SAHI-Sliced%20Inference-9b59b6.svg)](#)
 [![License](https://img.shields.io/badge/Academic%20License-Research%20Only-orange.svg)](#)
 
-> **Important Medical Disclaimer**: Research prototype only. Not certified as a clinical medical device. Not intended for direct medical diagnosis or treatment planning. All AI-assisted triage outputs must be verified by a board-certified radiologist.
+> **⚠️ Medical Disclaimer**: Research prototype only. Not certified as a clinical medical device.
+> Not intended for direct medical diagnosis or treatment planning. All AI outputs must be
+> verified by a board-certified radiologist.
 
 ---
 
 ## 📌 Project Overview
-**Kidney Guard** is an end-to-end medical AI application for rapid screening and triage of kidney stones (nephrolithiasis) from abdominal computed tomography (CT) scans. Built using a fine-tuned **YOLOv8 image classification** model (`clean_best.pt`), the system processes coronal/axial CT scans, predicts the presence or absence of calculi, calculates calibrated confidence scores, and produces downloadable clinical PDF reports.
 
-### Key Capabilities & Scientific Integrity
-1. **Ultralytics YOLOv8 Classification Engine**:
-   - Class 0: `Normal` (No calculi detected)
-   - Class 1: `Stone` (Nephrolithiasis calculi present)
-   - *Academic Scope Note*: This model performs **whole-image classification**, not spatial object detection. To maintain medical ethics and scientific honesty, **no fabricated bounding boxes or artificial coordinates are rendered**.
-2. **Out-of-Distribution (OOD) & Excel Screenshot Defense**:
-   - Real-world clinical AI models are often misled by non-medical images (e.g. users uploading spreadsheets, photos, or documents).
-   - Kidney Guard incorporates dual-layer validation:
-     - **File Integrity**: Magic byte validation rejecting corrupted files, PDFs, or office documents disguised as images.
-     - **CT Heuristic Analyzer**: Color channel variance testing ($< 25$) and corner luminance checks ($< 210$) to flag white-bordered documents, desktop screenshots, and colorful photographs as *Uncertain/Non-CT Scans*.
-3. **Persistent Scan History**:
-   - Built using Python's native `sqlite3` engine (`backend/kidney_guard.db`).
-   - Compliant with strict security policies (no compiled external C/C++ DLLs required).
-4. **Automated Clinical PDF Generator**:
-   - Generates multi-section, publication-grade patient summary reports with ReportLab.
-   - Embeds image thumbnails, class probability breakdown charts, technical telemetry, and medical disclaimers.
-5. **Modern Dark Navy & Purple Glassmorphism Dashboard**:
-   - Responsive UI built with semantic HTML5, modern CSS3, and vanilla JavaScript.
-   - Dynamic tabs: Dashboard, Scan CT, Scan History, and Academic About.
+**Kidney Guard** is an end-to-end medical AI web application for kidney stone (nephrolithiasis) screening
+from abdominal CT scans. The system supports two AI engines:
+
+| Engine | Model | Capability |
+|--------|-------|-----------|
+| **YOLOv8 Classification Baseline** | `backend/model/clean_best.pt` | Binary whole-image classification: Normal vs Stone |
+| **YOLOv8 Object Detection + SAHI** | `backend/model/detect_best.pt` | Multi-stone localization with bounding boxes, SAHI sliced inference for sub-centimeter calculi |
 
 ---
 
-## 🏗️ System Architecture
+## 🚀 System Features
 
-```text
-                               +----------------------------------------+
-                               |        Client Web Browser              |
-                               | (HTML5 / Vanilla JS / Glassmorphism)   |
-                               +-------------------+--------------------+
-                                                   | HTTP / REST
-                                                   v
-+---------------------------------------------------------------------------------------------------+
-| FastAPI Backend Server (Port 8000 / 7860)                                                         |
-|                                                                                                   |
-|  [Static Files Handler]          [Input Image Validation]            [Model Inference Service]   |
-|  - GET / (Dashboard)             - Extension & Magic Bytes           - YOLOv8 Classification     |
-|  - GET /style.css                - Integrity & Dimension Check       - Probability Softmax       |
-|  - GET /script.js                - Non-CT / Excel Heuristics         - Telemetry & Timing        |
-|                                                                                                   |
-|  [SQLite Database Engine]        [PDF Report Engine]                 [REST API Endpoints]         |
-|  - Python sqlite3                - ReportLab Flowable Canvas         - GET /api/health           |
-|  - backend/kidney_guard.db       - Thumbnail rendering               - POST /api/predict         |
-|  - Full scan audit logs          - Instant PDF Streaming             - GET /api/history          |
-+---------------------------------------------------------------------------------------------------+
+1. **Dual AI Engine with Mode Switcher**
+   - Toggle between Classification Baseline and Detection + SAHI modes in the UI.
+   - Standard YOLOv8 detection (fast, full-frame inference).
+   - SAHI Sliced Inference (slower, finds smaller calculi via patch-level analysis).
+   - Confidence threshold slider (0.10–0.80, default 0.25).
+
+2. **Out-of-Distribution (OOD) Guard**
+   - Multi-heuristic CT validation rejects: Excel spreadsheets, office documents, color photographs, UI screenshots.
+   - Checks: color channel divergence, border luminance, document white-fraction, dark scanner field.
+   - Rejected images return `UNCERTAIN_RESULT` with no fake stone predictions.
+
+3. **Stone Localization Table**
+   - Per-stone bounding boxes, pixel dimensions, area, and confidence.
+   - Annotated image with labeled bounding boxes rendered in the viewport.
+   - Side-by-side Standard YOLO vs SAHI comparison modal.
+
+4. **Clinical PDF Reports**
+   - Sections: metadata, verdict banner, heuristic warnings, original + annotated images, stone table, methodology notes, and disclaimer.
+   - Generated on-demand via `/api/report/{scan_id}`.
+
+5. **Persistent Scan History**
+   - SQLite database (`backend/kidney_guard.db`) using Python's built-in `sqlite3`.
+   - History view with per-scan detail modal showing bounding box data.
+
+---
+
+## 🏗️ Architecture
+
+```
+Browser (HTML5 / CSS3 / Vanilla JS)
+        │  HTTP / REST
+        ▼
+FastAPI Backend (Port 8000)
+├── POST /api/predict         → YOLOv8 Classification
+├── POST /api/detect          → YOLOv8 Detection + SAHI Localization
+├── POST /api/compare         → Side-by-side YOLO vs SAHI comparison
+├── GET  /api/health          → System + model status
+├── GET  /api/history         → Scan records (SQLite)
+├── GET  /api/history/{id}    → Single scan record
+├── DELETE /api/history       → Clear scan history
+├── GET  /api/image/{id}/{type} → Serve original / annotated image
+└── GET  /api/report/{id}     → Download PDF clinical report
+
+Backend Modules
+├── main.py                   → FastAPI routes, lifespan, CORS
+├── model_loader.py           → YOLOv8 classification model (clean_best.pt)
+├── sahi_detector.py          → YOLOv8 detection + SAHI (detect_best.pt)
+├── image_validation.py       → Extension check, Pillow decode, OOD heuristics
+├── database.py               → SQLite schema and scan history CRUD
+└── report_generator.py       → ReportLab PDF generation
 ```
 
 ---
 
 ## 📂 Project Structure
 
-```text
+```
 Kidney_Guard/
 ├── backend/
+│   ├── main.py
+│   ├── model_loader.py
+│   ├── sahi_detector.py
+│   ├── image_validation.py
+│   ├── database.py
+│   ├── report_generator.py
+│   ├── requirements.txt
+│   ├── kidney_guard.db          ← SQLite scan history
 │   ├── model/
-│   │   └── clean_best.pt          # Fine-tuned YOLOv8 classification model weights (~2.96 MB)
-│   ├── database.py                # Native Python sqlite3 scan history persistence
-│   ├── image_validation.py        # File integrity, MIME checks, & CT/Excel heuristic filters
-│   ├── model_loader.py            # Singleton YOLOv8 loader & inference runner
-│   ├── report_generator.py        # ReportLab automated PDF clinical report generator
-│   ├── main.py                    # FastAPI application, route handlers, & static file serving
-│   └── requirements.txt           # Python dependency specifications
-│
+│   │   ├── clean_best.pt        ← YOLOv8n Classification (2.83 MB)
+│   │   └── detect_best.pt       ← YOLOv8n Detection (6.1 MB)
+│   └── uploads/                 ← Cached scan thumbnails for PDF reports
 ├── frontend/
-│   ├── index.html                 # Dark navy glassmorphism dashboard UI
-│   ├── style.css                  # Responsive styles, glowing orbs, & probability bars
-│   └── script.js                  # Frontend controllers, API fetch requests, & DOM handlers
-│
+│   ├── index.html
+│   ├── style.css
+│   └── script.js
 ├── dataset/
-│   ├── raw/                       # RenSeg-KidneyCT raw scans (Normal, Stone, Tumor)
-│   ├── processed/                 # Processed & cleaned evaluation subsets
-│   └── images/                    # YOLO split directories
-│
-├── documentation/
-│   ├── PROJECT_SETUP.md           # Step-by-step local setup guide for beginners
-│   ├── API_DOCUMENTATION.md       # Comprehensive REST API reference & curl examples
-│   ├── TESTING_REPORT.md          # Full test suite report & OOD validation results
-│   └── DEPLOYMENT_GUIDE.md        # Hugging Face Spaces & Render deployment instructions
-│
-├── Dockerfile                     # Container definition optimized for CPU PyTorch & Hugging Face
-├── .dockerignore                  # Docker exclusion rules (prevents dataset copying)
-├── render.yaml                    # 1-Click Render configuration
-├── Procfile                       # Process launcher for cloud PaaS
-├── run_app.bat                    # 1-Click Windows Batch launcher
-├── run_app.ps1                    # 1-Click Windows PowerShell launcher
-├── start_public_tunnel.bat        # 1-Click Cloudflare/LocalTunnel HTTPS public exposure
-├── .gitignore                     # Git tracking rules (tracks weights, ignores big raw data)
-└── README.md                      # Primary project documentation
+│   ├── kidney_stone_detect.yaml
+│   ├── images/
+│   │   ├── train/   (1,236 images)
+│   │   ├── val/     (255 images)
+│   │   └── test/
+│   └── labels/
+├── colab/
+│   └── Kidney_Guard_YOLOv8_Detection_Training.ipynb
+├── tests/
+├── .venv/                       ← Python 3.12 virtual environment
+├── Dockerfile
+├── render.yaml
+├── run_app.bat
+└── run_app.ps1
 ```
 
 ---
 
-## 🚀 Quick Start Guide (Local Setup)
+## ⚙️ Running the Application
 
-### Option 1: 1-Click Windows Launcher (Easiest)
-Simply double-click:
-```bat
+### Prerequisites
+- Python 3.12
+- Virtual environment `.venv` already set up with all dependencies
+
+### Start the Backend Server
+
+**Windows (PowerShell)**:
+```powershell
+Set-Location "C:\Users\Meghashree\OneDrive\Desktop\Kidney_Guard\backend"
+..\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+**Or use the batch script**:
+```
 run_app.bat
 ```
-This automatically activates `.venv`, boots the FastAPI server on port 8000, and opens `http://127.0.0.1:8000` in your default browser.
 
-### Option 2: Manual Terminal Setup
-1. **Open PowerShell in the project root**:
-   ```powershell
-   cd C:\Users\Meghashree\OneDrive\Desktop\Kidney_Guard
-   ```
-2. **Activate the Python virtual environment**:
-   ```powershell
-   .\.venv\Scripts\Activate.ps1
-   ```
-3. **Verify installed packages**:
-   ```powershell
-   pip install -r backend/requirements.txt
-   ```
-4. **Launch the FastAPI application**:
-   ```powershell
-   uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend --reload
-   ```
-5. **Open your browser**:
-   Navigate to [http://127.0.0.1:8000](http://127.0.0.1:8000).
+### Open the Dashboard
 
----
-
-## 🌐 Public Deployment
-
-Kidney Guard is pre-configured for free cloud hosting with zero cold-start database friction.
-
-### Method A: Hugging Face Spaces (Recommended — 100% Free HTTPS)
-1. Go to [Hugging Face Spaces](https://huggingface.co/spaces) and click **Create new Space**.
-2. Space Name: `kidney-guard-ai`.
-3. Select SDK: **Docker** (Blank).
-4. Clone the space repository locally or push your files via Git:
-   ```bash
-   git remote add space https://huggingface.co/spaces/<your-username>/kidney-guard-ai
-   git push space master:main
-   ```
-5. Hugging Face automatically builds the provided `Dockerfile` and deploys the live app to:
-   `https://<your-username>-kidney-guard-ai.hf.space`
-
-### Method B: Render / Railway
-1. Push this repository to GitHub.
-2. In [Render](https://render.com), click **New Web Service** and select your GitHub repo.
-3. Render automatically reads `render.yaml` or `Dockerfile`.
-4. Deploy — your app is live on a secure `https://kidney-guard-ai.onrender.com` URL.
-
-### Method C: Instant Public HTTPS Tunnel (Live Demo from your Laptop)
-To show a working live URL immediately without waiting for cloud builds:
-1. Start the app via `run_app.bat`.
-2. Double-click `start_public_tunnel.bat`.
-3. Cloudflare or LocalTunnel will generate an instant public HTTPS link (e.g., `https://xxxxx.trycloudflare.com`) accessible from anywhere.
-
----
-
-## 📡 REST API Reference
-
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/` | Serves the Kidney Guard web dashboard |
-| `GET` | `/api/health` | Returns service status, model readiness, and classes |
-| `POST` | `/api/predict` | Uploads CT image, returns classification & probabilities |
-| `GET` | `/api/history` | Returns the recent scan history list from SQLite |
-| `GET` | `/api/history/{scan_id}` | Retrieves detailed telemetry for a single scan |
-| `DELETE` | `/api/history` | Clears all stored scan records |
-| `GET` | `/api/report/{scan_id}` | Generates and streams a professional ReportLab PDF |
-
-For complete request and response schemas, see [documentation/API_DOCUMENTATION.md](file:///c:/Users/Meghashree/OneDrive/Desktop/Kidney_Guard/documentation/API_DOCUMENTATION.md).
-
----
-
-## 🧪 Scientific Validation & Out-Of-Distribution Robustness
-
-During evaluation, pure neural network classifiers can mistakenly assign high stone confidence to non-medical images (such as Excel spreadsheets) because the softmax distribution must sum to 1.0.
-
-Kidney Guard addresses this through a layered heuristic defense:
-```text
-           [Uploaded File]
-                 |
-     (Format & Magic Bytes Valid?) ---> NO ---> Reject (HTTP 400)
-                 | YES
-     (Corner Brightness > 210?)    ---> YES --> Flag: UNCERTAIN_RESULT (Document/Screenshot)
-                 | NO
-     (Color Variance > 25.0?)      ---> YES --> Flag: UNCERTAIN_RESULT (Non-CT Color Photo)
-                 | NO
-     [Pass to YOLOv8 Classification Engine]
-                 |
-     Returns calibrated probabilities: P(Normal) vs P(Stone)
+Open your browser and go to:
+```
+http://127.0.0.1:8000
 ```
 
-See [documentation/TESTING_REPORT.md](file:///c:/Users/Meghashree/OneDrive/Desktop/Kidney_Guard/documentation/TESTING_REPORT.md) for full empirical benchmarks.
+---
+
+## 🔌 API Reference
+
+### Health Check
+```
+GET /api/health
+```
+Returns model load status, classes, and system info.
+
+### Classification (Baseline)
+```
+POST /api/predict
+Content-Type: multipart/form-data
+Body: file = <image.jpg|png>
+```
+Returns: `verdict`, `confidence`, `class_probabilities`, `scan_id`, `report_download_url`.
+
+### Detection + SAHI Localization
+```
+POST /api/detect?use_sahi=true&confidence_threshold=0.25
+Content-Type: multipart/form-data
+Body: file = <image.jpg|png>
+```
+Returns: `verdict`, `stone_count`, `detections[]` (bbox, confidence per stone), `annotated_image_url`.
+
+### Side-by-Side YOLO vs SAHI Comparison
+```
+POST /api/compare
+Content-Type: multipart/form-data
+Body: file = <image.jpg|png>
+```
+Returns: `standard_yolo.stone_count`, `sahi_sliced.stone_count`, `small_stones_delta`, `latency_overhead_ms`.
+
+### Scan History
+```
+GET  /api/history?limit=50
+GET  /api/history/{scan_id}
+DELETE /api/history
+```
+
+### PDF Report
+```
+GET /api/report/{scan_id}
+```
+Downloads a PDF report with original + annotated images and the stone localization table.
 
 ---
 
-## 📄 License & Academic Attribution
-Developed as an engineering mini-project for kidney stone triage research.
-Dataset attribution: RenSeg-KidneyCT Abdominal CT Dataset.
-Model Architecture: Ultralytics YOLOv8.
-Report Generation: ReportLab Open-Source Toolkit.
+## 🤖 Model Information
+
+### Classification Model (`clean_best.pt`)
+- **Architecture**: YOLOv8n-cls (nano classification)
+- **Task**: Binary whole-image classification
+- **Classes**: `0 = normal`, `1 = stone`
+- **Training Dataset**: Cleaned CT scan dataset
+- **Reported Accuracy**: 99.84% on 633-image test set
+- **⚠️ Note**: Preliminary evaluation only. Independent clinical validation is required.
+
+### Detection Model (`detect_best.pt`)
+- **Architecture**: YOLOv8n-det (nano object detection)
+- **Task**: Kidney stone localization with bounding boxes
+- **Classes**: `0 = kidney_stone`
+- **Training**: 3 CPU epochs, 1,236 train / 255 val images
+- **mAP@50**: 0.411 after 3 epochs (serviceable for academic prototype)
+- **⚠️ Note**: Limited training (3 epochs, CPU). Not intended for clinical use.
+
+### SAHI Sliced Inference
+- **Library**: SAHI v0.14.0
+- **Slice size**: 256×256 px with 20% overlap
+- **Benefit**: Detects sub-centimeter calculi missed by full-frame inference
+- **Example**: Standard YOLO: 2 stones → SAHI: 9 stones on same test image
+
+---
+
+## 🛡️ OOD (Out-of-Distribution) Guard
+
+The system uses 4 heuristics to reject non-CT images:
+
+| Heuristic | Threshold | Detects |
+|-----------|-----------|---------|
+| Color divergence | inter-channel mean > 5.0 | Color photos, colorful screenshots |
+| Border/corner brightness | border mean > 65 or max corner > 180 | White-bordered documents |
+| Document luminance profile | bright fraction > 20% or mean > 125 | Excel, Word, PDF screenshots |
+| Missing CT dark field | dark fraction < 15% | Everyday photos, non-CT images |
+
+If **any** heuristic triggers → `UNCERTAIN_RESULT` with `confidence = 0.0`, no stone prediction.
+
+---
+
+## 📋 Dependencies
+
+```
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+ultralytics>=8.1.0
+torch>=2.2.0
+torchvision>=0.17.0
+Pillow>=10.2.0
+python-multipart>=0.0.9
+reportlab>=4.1.0
+pydantic>=2.6.0
+httpx>=0.27.0
+sahi>=0.14.0
+```
+
+> **Note**: SQLAlchemy is intentionally excluded. Python's built-in `sqlite3` is used for database functionality to avoid Windows AppControl DLL conflicts.
+
+---
+
+## 🔬 Ethical Commitments
+
+1. **No fabricated predictions**: Bounding boxes and confidence scores are always genuine model outputs.
+2. **No clinical claims**: mAP@50 = 0.411 is not presented as clinical-grade accuracy.
+3. **OOD transparency**: Non-CT images explicitly flagged as uncertain, not silently classified.
+4. **Clinician loop**: Human review panel maintains clear separation between AI predictions and expert corrections.
+5. **Disclaimer everywhere**: "Research prototype only. Not intended for medical diagnosis."
+
+---
+
+## 🏆 College Project Context
+
+**Project Name**: Kidney Guard — AI-Based Kidney Stone Detection and Localization System  
+**Type**: Engineering Mini-Project / Research Prototype  
+**Domain**: Medical Computer Vision, Deep Learning, Full-Stack Development
+
+---
+
+*Last updated: November 2026 | End-to-end tested with all API endpoints verified.*

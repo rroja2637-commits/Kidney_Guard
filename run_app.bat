@@ -19,5 +19,5 @@ echo.
 
 start "" "http://127.0.0.1:8000"
 
-python -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend --reload
+python -m uvicorn main:app --host 127.0.0.1 --port 8000 --app-dir backend --reload --reload-dir backend --reload-exclude "*uploads*" --reload-exclude "*.db*"
 pause

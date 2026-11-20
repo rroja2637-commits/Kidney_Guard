@@ -3,597 +3,280 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kidney Guard – AI-Based Kidney Stone Detection & Localization</title>
+  <meta name="theme-color" content="#f4f8fb">
+  <title>Kidney Guard | Clinical AI Workstation</title>
   <link rel="stylesheet" href="style.css">
-  <!-- Google Fonts for premium typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="app-background">
-    <div class="glow-orb orb-1"></div>
-    <div class="glow-orb orb-2"></div>
-    <div class="glow-orb orb-3"></div>
-  </div>
-
   <div class="app-layout">
-    <!-- SIDEBAR -->
     <aside class="sidebar">
-      <div class="brand-container">
-        <div class="logo-shield">
-          <!-- Medical Kidney Guard SVG Icon -->
-          <svg class="brand-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="kgGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#818cf8"/>
-                <stop offset="50%" stop-color="#a855f7"/>
-                <stop offset="100%" stop-color="#6366f1"/>
-              </linearGradient>
-            </defs>
-            <path d="M24 4L8 10V22C8 32.5 14.8 42.1 24 44C33.2 42.1 40 32.5 40 22V10L24 4Z" fill="url(#kgGrad)" fill-opacity="0.2" stroke="url(#kgGrad)" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Stylized Kidney silhouette inside shield -->
-            <path d="M22 16C17.5 16 15 19 15 23.5C15 28.5 18 32 23 32C26.5 32 28 30.5 28 28.5C28 26.5 25.5 25.5 25.5 23.5C25.5 21.5 27 20 29 20C31.5 20 33 22 33 25C33 30.5 29 34 23 34C16.5 34 13 29 13 23.5C13 17.5 17 14 23 14C26.5 14 29 15.5 31 17.5L29 19.5C27.5 18 25.5 16 22 16Z" fill="#e0e7ff"/>
-            <circle cx="21" cy="24" r="2.5" fill="#38bdf8"/>
-            <path d="M21 21.5V26.5M18.5 24H23.5" stroke="#0f172a" stroke-width="1.2" stroke-linecap="round"/>
+      <a class="brand-container" href="#" aria-label="Kidney Guard dashboard">
+        <span class="logo-shield" aria-hidden="true">
+          <svg class="brand-icon" viewBox="0 0 48 48" fill="none">
+            <path d="M24 4 8 10v12c0 10.5 6.8 20.1 16 22 9.2-1.9 16-11.5 16-22V10L24 4Z" fill="currentColor" opacity=".12" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M21.5 15.5c-5.3 0-8.5 4-8.5 9.2 0 5.3 3.5 8.8 8.5 8.8 3.4 0 5.4-1.6 5.4-4.1 0-2-2-3-2-5s1.5-3.5 3.5-3.5c2.4 0 3.9 2 3.9 4.7 0 5.6-4.3 9.5-10.4 9.5-7.3 0-11.5-5.2-11.5-11.7 0-7 4.6-11.8 11.6-11.8 3.5 0 6.3 1.3 8.8 3.8l-2.4 2.4c-2-2-4.1-3.3-6.9-3.3Z" fill="currentColor"/>
+            <path d="M21 22v6m-3-3h6" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/>
           </svg>
-        </div>
-        <div class="brand-text">
-          <h1 class="brand-title">KIDNEY GUARD</h1>
-          <span class="brand-tag">YOLOv8 Medical Vision</span>
-        </div>
-      </div>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Kidney Guard</span>
+          <span class="brand-tag">Clinical AI workstation</span>
+        </span>
+      </a>
 
-      <!-- Navigation Links -->
-      <nav class="sidebar-nav">
+      <div class="nav-caption">WORKSPACE</div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
         <button class="nav-item active" data-tab="dashboard">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>
           <span>Dashboard</span>
         </button>
         <button class="nav-item" data-tab="scan">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
-          <span>Scan CT</span>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7V5a1 1 0 0 1 1-1h2m12 0h2a1 1 0 0 1 1 1v2m0 10v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+          <span>New CT Scan</span>
         </button>
         <button class="nav-item" data-tab="history">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg>
           <span>Scan History</span>
           <span class="badge history-count" id="historyCounter">0</span>
         </button>
-        <button class="nav-item" data-tab="about">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-          <span>About</span>
+        <button class="nav-item" data-tab="performance">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M17 6h3v3"/></svg>
+          <span>Model Performance</span>
         </button>
+        <button class="nav-item" data-tab="reports">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8m-8 4h8"/></svg>
+          <span>Reports</span>
+        </button>
+
       </nav>
 
-      <!-- Sidebar Status & Footer Disclaimer -->
-      <div class="sidebar-footer">
-        <div class="system-status-box">
-          <div class="status-indicator">
-            <span class="status-dot pulse"></span>
-            <span class="status-text">YOLOv8 Active</span>
-          </div>
-          <span class="demo-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.4);">MODEL ONLINE</span>
-        </div>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-tab="settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.2.9-1.2 2.1-1.5-.5a8 8 0 0 1-1.5.9l-.3 1.6h-2.4l-.3-1.6a8 8 0 0 1-1.5-.9l-1.5.5-1.2-2.1 1.2-.9a8 8 0 0 1 0-1.8l-1.2-.9 1.2-2.1 1.5.5a8 8 0 0 1 1.5-.9l.3-1.6h2.4l.3 1.6a8 8 0 0 1 1.5.9l1.5-.5 1.2 2.1-1.2.9a8 8 0 0 1 0 1.7Z" transform="translate(-2 -2)"/></svg>
+          <span>Settings</span>
+        </button>
+
         <p class="sidebar-disclaimer">Research prototype only. Not intended for medical diagnosis.</p>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT AREA -->
     <main class="main-content">
-      <!-- TOP NAVIGATION BAR -->
       <header class="topbar">
         <div class="topbar-left">
-          <span class="section-breadcrumb">Nephrology AI / <strong id="currentBreadcrumb">Dashboard</strong></span>
+          <span class="eyebrow">NEPHROLOGY AI</span>
+          <span class="breadcrumb-divider">/</span>
+          <strong id="currentBreadcrumb">Dashboard</strong>
         </div>
         <div class="topbar-right">
-          <div class="demo-banner-pill" style="background: rgba(16, 185, 129, 0.12); border-color: rgba(16, 185, 129, 0.35);">
-            <span class="demo-badge-indicator" style="color: #34d399;">● AI CONNECTED</span>
-            <span class="demo-subtext">clean_best.pt (Classification)</span>
+          <div class="backend-status badge-status badge-disconnected" id="backendStatus" role="status" aria-live="polite">
+            <span class="pulse-dot"></span><span id="backendStatusText">Checking connection</span>
           </div>
-          <div class="timestamp-box" id="currentTimeBox">2026-11-11</div>
+          <div class="model-indicator"><span class="model-indicator-label">ACTIVE MODEL</span><strong id="topbarAiSubtext">YOLOv8 detector · detect_best.pt</strong></div>
+          <time class="timestamp-box" id="currentTimeBox"></time>
         </div>
       </header>
 
-      <!-- TAB SECTIONS CONTAINER -->
       <div class="content-body">
-
-        <!-- ================= SECTION 1: DASHBOARD ================= -->
         <section id="tab-dashboard" class="tab-pane active">
-          <!-- Hero Banner -->
-          <div class="glass-card hero-card">
-            <div class="hero-content">
-              <div class="hero-chip">
-                <span class="chip-sparkle">✦</span> Academic Computer Vision Project
-              </div>
-              <h2 class="hero-heading">AI-Based Kidney Stone Detection & Localization</h2>
-              <p class="hero-description">
-                Kidney Guard integrates deep convolutional object detection (YOLOv8) to automate the identification and spatial localization of nephrolithiasis (kidney stones) in abdominal CT imaging.
-              </p>
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow">CLINICAL WORKSPACE</span>
+              <h1>Good care starts with clarity.</h1>
+              <p>Review kidney stone detection activity from your connected inference service.</p>
+            </div>
+            <button class="btn btn-primary" id="btnGoToScan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14m-7-7h14"/></svg>
+              New CT scan
+            </button>
+          </div>
+
+          <div class="hero-card surface-card">
+            <div class="hero-copy">
+              <span class="hero-chip"><span class="chip-dot"></span> Medical imaging research</span>
+              <h2>AI-assisted kidney stone localization</h2>
+              <p>Analyze axial CT slices with the connected YOLOv8 model. Review the original scan, annotated detections, and inference details in one workstation.</p>
               <div class="hero-actions">
-                <button class="btn btn-primary" id="btnGoToScan">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
-                  Scan New CT Image
-                </button>
-                <button class="btn btn-secondary" id="btnLearnMore">
-                  View Methodology
-                </button>
+                <button class="btn btn-primary" id="btnHeroScan">Start a scan <span aria-hidden="true">→</span></button>
+                <button class="btn btn-secondary" id="btnLearnMore">Explore methodology</button>
               </div>
             </div>
-            <div class="hero-visual">
-              <div class="scan-matrix-graphic">
-                <div class="matrix-ring ring-1"></div>
-                <div class="matrix-ring ring-2"></div>
-                <div class="matrix-scanner"></div>
-                <div class="matrix-icon">
-                  <svg viewBox="0 0 40 40" fill="none" stroke="#a855f7" stroke-width="1.5">
-                    <rect x="8" y="8" width="24" height="24" rx="4" stroke-dasharray="3 3"/>
-                    <circle cx="20" cy="20" r="6"/>
-                    <circle cx="20" cy="20" r="1" fill="#38bdf8"/>
-                  </svg>
-                </div>
-              </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="scan-mark"><span></span><i></i><b></b><em class="scan-beam"></em></div>
+              <div class="hero-art-caption">CT · LOCALIZATION · REVIEW</div>
             </div>
           </div>
 
-          <!-- Quick Metrics Grid -->
           <div class="metrics-grid">
-            <div class="glass-card stat-card">
-              <div class="stat-icon-wrapper purple">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-              </div>
-              <div class="stat-meta">
-                <span class="stat-label">Model Architecture</span>
-                <span class="stat-value">YOLOv8 Nano / Small</span>
-                <span class="stat-desc">Single-stage object detector</span>
-              </div>
-            </div>
-
-            <div class="glass-card stat-card">
-              <div class="stat-icon-wrapper cyan">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
-              </div>
-              <div class="stat-meta">
-                <span class="stat-label">Target Anomaly</span>
-                <span class="stat-value">Nephrolithiasis</span>
-                <span class="stat-desc">Renal calculi localization</span>
-              </div>
-            </div>
-
-            <div class="glass-card stat-card">
-              <div class="stat-icon-wrapper emerald">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-              </div>
-              <div class="stat-meta">
-                <span class="stat-label">Inference Engine</span>
-                <span class="stat-value">Simulated (Demo)</span>
-                <span class="stat-desc">FastAPI bridge ready</span>
-              </div>
-            </div>
-
-            <div class="glass-card stat-card">
-              <div class="stat-icon-wrapper rose">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-              </div>
-              <div class="stat-meta">
-                <span class="stat-label">Compliance Level</span>
-                <span class="stat-value">Research Only</span>
-                <span class="stat-desc">Non-diagnostic prototype</span>
-              </div>
-            </div>
+            <article class="metric-card surface-card">
+              <span class="metric-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+              <div><span class="metric-label">Total scans</span><strong class="metric-value" id="totalScansMetric">—</strong><span class="metric-note">Backend history records</span></div>
+            </article>
+            <article class="metric-card surface-card">
+              <span class="metric-icon critical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></span>
+              <div><span class="metric-label">Stone-positive</span><strong class="metric-value" id="positiveScansMetric">—</strong><span class="metric-note">From recorded predictions</span></div>
+            </article>
+            <article class="metric-card surface-card">
+              <span class="metric-icon teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="m22 4-10 10-3-3"/></svg></span>
+              <div><span class="metric-label">Zero detections</span><strong class="metric-value" id="negativeScansMetric">—</strong><span class="metric-note">No stones at selected threshold</span></div>
+            </article>
+            <article class="metric-card surface-card">
+              <span class="metric-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 19V9m6 10V5m6 14v-8"/><path d="M4 19h16"/></svg></span>
+              <div><span class="metric-label">Mean detections</span><strong class="metric-value" id="dashboardMeanDetectionsMetric">—</strong><span class="metric-note">Scans with detection data</span></div>
+            </article>
           </div>
 
-          <!-- Workflow Overview -->
-          <div class="glass-card workflow-card">
-            <h3 class="section-title">Diagnostic Pipeline Architecture</h3>
-            <div class="workflow-steps">
-              <div class="workflow-step">
-                <div class="step-num">01</div>
-                <div class="step-content">
-                  <h4>Scan Ingestion</h4>
-                  <p>Abdominal CT / KUB scans loaded via browser with standardized dimensional checks.</p>
-                </div>
+          <div class="dashboard-grid">
+            <article class="surface-card performance-card">
+              <div class="section-header">
+                <div><span class="eyebrow">OBSERVED INFERENCE</span><h2>Model activity</h2></div>
+                <button class="text-button" data-open-tab="performance">View performance <span aria-hidden="true">→</span></button>
               </div>
-              <div class="workflow-connector">→</div>
-              <div class="workflow-step">
-                <div class="step-num">02</div>
-                <div class="step-content">
-                  <h4>YOLOv8 Processing</h4>
-                  <p>Backbone feature extraction via CSPDarknet & multi-scale PANet path aggregation.</p>
-                </div>
+              <div class="performance-stats">
+                <div><span>Mean latency</span><strong id="averageLatencyMetric">—</strong><small>Recorded scans</small></div>
+                <div><span>Mean confidence</span><strong id="averageConfidenceMetric">—</strong><small>Available predictions</small></div>
               </div>
-              <div class="workflow-connector">→</div>
-              <div class="workflow-step">
-                <div class="step-num">03</div>
-                <div class="step-content">
-                  <h4>Stone Localization</h4>
-                  <p>Decoupled heads predict bounding boxes [x, y, w, h] and stone confidence score.</p>
-                </div>
+              <div class="activity-chart-wrap">
+                <div class="chart-heading"><strong>Recent scan outcomes</strong><span id="chartPeriodLabel">Awaiting backend history</span></div>
+                <div class="activity-chart" id="outcomeChart" role="img" aria-label="Scan outcomes based on backend history"></div>
+                <div class="chart-legend"><span><i class="legend-positive"></i> Stone-positive</span><span><i class="legend-negative"></i> Zero detections</span><span><i class="legend-uncertain"></i> Uncertain</span><span><i class="legend-other"></i> Other</span></div>
               </div>
-              <div class="workflow-connector">→</div>
-              <div class="workflow-step">
-                <div class="step-num">04</div>
-                <div class="step-content">
-                  <h4>Clinical Review</h4>
-                  <p>Visual overlay rendered with telemetry metrics for academic evaluation.</p>
-                </div>
-              </div>
-            </div>
+              <p class="data-caveat">Descriptive activity only; no ground-truth accuracy or clinical performance metrics are provided by this service.</p>
+            </article>
+            <article class="surface-card system-card">
+              <div class="section-header"><div><span class="eyebrow">SYSTEM STATUS</span><h2>Inference service</h2></div><span class="service-icon">KG</span></div>
+              <div class="system-row"><span>API connection</span><strong id="dashboardConnection">Checking…</strong></div>
+              <div class="system-row"><span>Model loaded</span><strong id="dashboardModelLoaded">—</strong></div>
+              <div class="system-row"><span>Health model task</span><strong id="dashboardModelTask">—</strong></div>
+              <div class="system-row"><span>Active weights</span><strong id="dashboardActiveWeights">detect_best.pt</strong></div>
+              <div class="system-disclaimer"><span aria-hidden="true">!</span><p>Research prototype only. Results require qualified human review and are not for diagnosis.</p></div>
+            </article>
           </div>
         </section>
 
-        <!-- ================= SECTION 2: SCAN CT ================= -->
         <section id="tab-scan" class="tab-pane">
+          <div class="page-heading compact-heading">
+            <div><span class="eyebrow">NEW ANALYSIS</span><h1>CT scan workspace</h1><p>Upload an image to run inference through the connected FastAPI service.</p></div>
+          </div>
           <div class="scan-grid">
-            <!-- Left Panel: Upload Zone -->
-            <div class="glass-card scan-control-card">
-              <div class="card-header-row">
-                <h3 class="section-title">Upload CT Medical Scan</h3>
-                <span class="demo-tag">SIMULATED INFERENCE</span>
-              </div>
-              <p class="section-subtitle">
-                Drag and drop an axial abdominal CT scan or select a pre-configured sample.
-              </p>
+            <section class="surface-card scan-control-card">
+              <div class="card-header-row"><div><span class="eyebrow">IMAGE INPUT</span><h2 class="section-title">Upload CT scan</h2></div><span class="status-label">YOLOv8</span></div>
+              <p class="section-subtitle">Choose an axial abdominal CT image. The original file is sent directly to your backend for analysis.</p>
 
-              <!-- Upload Error Notice Box (for unsupported formats like Excel, CSV, PDF, DOCX) -->
-              <div class="upload-error-box" id="uploadErrorBox" style="display: none;">
-                <div class="error-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <line x1="12" y1="8" x2="12" y2="12"></line>
-                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                  </svg>
-                </div>
-                <div class="error-content">
-                  <h5 class="error-title">Unsupported File Format Rejected</h5>
-                  <p class="error-message" id="uploadErrorMessage">Only JPG, JPEG, and PNG images are accepted. Excel, CSV, PDF, and DOCX files are strictly rejected.</p>
-                </div>
-                <button type="button" class="btn-close-error" id="btnCloseError" title="Dismiss error">&times;</button>
+              <div class="upload-error-box" id="uploadErrorBox" style="display:none" role="alert">
+                <span class="error-icon" aria-hidden="true">!</span><div class="error-content"><strong class="error-title">Unable to process file</strong><p class="error-message" id="uploadErrorMessage"></p></div>
+                <button type="button" class="btn-close-error" id="btnCloseError" title="Dismiss error" aria-label="Dismiss error">&times;</button>
               </div>
 
-              <!-- Drag and Drop Target -->
               <div class="drop-zone" id="dropZone">
-                <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="file-input-hidden">
+                <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="file-input-hidden" aria-label="Choose a CT scan image">
                 <div class="drop-zone-idle" id="dropZoneIdle">
-                  <div class="upload-icon-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="17 8 12 3 7 8"/>
-                      <line x1="12" y1="3" x2="12" y2="15"/>
-                    </svg>
-                  </div>
-                  <h4 class="drop-title">Drop CT image here or <span class="browse-link">browse files</span></h4>
-                  <p class="drop-hint">Accepts ONLY JPG, JPEG, and PNG image scans. Formats like Excel (.xlsx), CSV (.csv), PDF (.pdf), and Word (.docx) are rejected.</p>
+                  <span class="upload-icon-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5m5-5v12"/></svg></span>
+                  <h3 class="drop-title">Drop your CT image here</h3>
+                  <p class="drop-hint">or <span class="browse-link">browse files</span></p>
+                  <span class="format-hint">JPG, JPEG, PNG or WebP · up to 15 MB</span>
                 </div>
-
-                <!-- Preview State (Hidden by default) -->
-                <div class="preview-container" id="previewContainer" style="display: none;">
-                  <img id="previewImage" src="" alt="CT Scan Preview" class="preview-img">
-                  <div class="preview-overlay">
-                    <div class="preview-meta">
-                      <span id="previewFileName" class="preview-file-name">ct_scan_01.jpg</span>
-                      <span id="previewFileSize" class="preview-file-size">1.4 MB</span>
-                    </div>
-                    <button type="button" class="btn-icon-danger" id="btnClearImage" title="Remove scan">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                    </button>
+                <div class="preview-container" id="previewContainer" style="display:none">
+                  <img id="previewImage" src="" alt="Selected CT scan preview" class="preview-img">
+                  <div class="preview-overlay"><div class="preview-meta"><span id="previewFileName" class="preview-file-name"></span><span id="previewFileSize" class="preview-file-size"></span></div>
+                    <button type="button" class="btn-icon-danger" id="btnClearImage" title="Remove scan" aria-label="Remove scan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2"/></svg></button>
                   </div>
                 </div>
               </div>
 
-              <!-- Quick Sample CT Buttons for testing -->
-              <div class="samples-selector">
-                <span class="samples-label">Quick Test Scans (Demo Presets):</span>
-                <div class="samples-buttons">
-                  <button type="button" class="btn-sample" id="btnLoadStoneSample">
-                    <span class="dot-sample stone"></span> Sample A: Kidney Stone
-                  </button>
-                  <button type="button" class="btn-sample" id="btnLoadNormalSample">
-                    <span class="dot-sample normal"></span> Sample B: Normal Kidney
-                  </button>
+              <div class="inference-config-card">
+                <div class="config-header"><div><span class="eyebrow">INFERENCE OPTIONS</span><h3 class="config-title">Model configuration</h3></div><span class="config-chip">Backend inference</span></div>
+                <div class="mode-switch-group">
+                  <button type="button" class="mode-switch-btn active" id="btnModeDetect" data-mode="detect">YOLOv8 detection</button>
+                  <button type="button" class="mode-switch-btn" id="btnModeClassify" data-mode="classify">Classification baseline</button>
                 </div>
-              </div>
-
-              <!-- Action Button -->
-              <div class="scan-actions">
-                <button class="btn btn-primary btn-large" id="btnAnalyze" disabled>
-                  <span class="btn-spinner" id="analyzeSpinner" style="display: none;"></span>
-                  <svg class="btn-icon-analyze" id="analyzeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-                  <span id="analyzeBtnText">Analyze CT Image</span>
-                </button>
-              </div>
-
-              <!-- Disclaimer Callout -->
-              <div class="disclaimer-callout">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                <span>Research prototype only. Not intended for medical diagnosis.</span>
-              </div>
-            </div>
-
-            <!-- Right Panel: Results & Classification View -->
-            <div class="glass-card scan-results-card">
-              <div class="card-header-row">
-                <h3 class="section-title">Classification Output <span class="demo-tag" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.4); margin-left: 6px;">YOLOv8 ACTIVE</span></h3>
-                <span class="demo-badge-subtle">LIVE MODEL INFERENCE</span>
-              </div>
-              <p class="section-subtitle" style="margin-bottom: 14px;">
-                Trained classification model: <strong style="color: #c084fc;">clean_best.pt</strong>. Actual probabilities computed via PyTorch & Ultralytics.
-              </p>
-
-              <!-- Initial Empty State -->
-              <div class="results-empty" id="resultsEmpty">
-                <div class="radar-scan-box">
-                  <div class="radar-sweep"></div>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="1.5">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M12 3v18M3 12h18"/>
-                    <circle cx="12" cy="12" r="4"/>
-                  </svg>
-                </div>
-                <h4>Awaiting CT Scan</h4>
-                <p>Upload a JPG, JPEG, PNG, or WEBP abdominal CT image and click <strong>"Analyze CT Image"</strong> to run real YOLOv8 classification.</p>
-              </div>
-
-              <!-- Scanning In Progress State -->
-              <div class="results-loading" id="resultsLoading" style="display: none;">
-                <div class="pulse-loader">
-                  <div class="loader-wave"></div>
-                  <div class="loader-wave"></div>
-                  <div class="loader-wave"></div>
-                </div>
-                <h4 id="loadingStepText">Executing YOLOv8 Neural Inference...</h4>
-                <div class="progress-bar-container">
-                  <div class="progress-bar-fill" id="scanProgressBar"></div>
-                </div>
-                <p class="loading-sub">Passing image tensor to clean_best.pt classification head...</p>
-              </div>
-
-              <!-- Analysis Complete State -->
-              <div class="results-active" id="resultsActive" style="display: none;">
-                <!-- Main Detection Banner -->
-                <div class="verdict-banner" id="verdictBanner">
-                  <div class="verdict-icon-container" id="verdictIconContainer">
-                    <!-- Dynamic SVG injected via JS -->
+                <div class="detect-options-panel" id="detectOptionsPanel">
+                  <div class="toggle-row"><label class="switch-control" for="toggleSahi"><input type="checkbox" id="toggleSahi"><span class="switch-slider"></span></label>
+                    <div class="switch-label-group"><span class="switch-main-label">Use SAHI sliced inference</span><span class="switch-desc">Run slicing-aided inference when supported by the backend.</span></div>
                   </div>
-                  <div class="verdict-info">
-                    <span class="verdict-subtitle" id="verdictSubtitle">YOLOv8 CLASSIFICATION VERDICT</span>
-                    <h3 class="verdict-title" id="verdictTitle">STONE DETECTED</h3>
-                    <p class="verdict-desc" id="verdictDescription">Hyperdense renal calculus features identified by neural network.</p>
+                  <div class="slider-control-group"><div class="slider-label-row"><label class="slider-label" for="confThreshSlider">Confidence threshold</label><span class="slider-val-badge" id="confThreshDisplay">0.40 (40%)</span></div>
+                    <input type="range" id="confThreshSlider" min="0.10" max="0.80" step="0.05" value="0.40" class="range-slider">
                   </div>
-                  <div class="confidence-chip" id="confidenceChip">
-                    <span class="chip-label">MODEL CONFIDENCE</span>
-                    <span class="chip-value" id="confidenceValue">99.8%</span>
-                    <span class="chip-note" id="confidenceNote">Actual Model Softmax Output</span>
-                  </div>
+                  <button type="button" class="btn btn-compare" id="btnTriggerCompare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Compare standard YOLO vs SAHI</button>
                 </div>
+              </div>
+              <div class="scan-actions"><button class="btn btn-primary btn-large" id="btnAnalyze" disabled><span class="btn-spinner" id="analyzeSpinner" style="display:none"></span><svg class="btn-icon-analyze" id="analyzeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 5 12 7-12 7V5Z"/></svg><span id="analyzeBtnText">Analyze CT image</span></button></div>
+              <div class="disclaimer-callout"><span aria-hidden="true">!</span><span>Research prototype only. Not intended for medical diagnosis.</span></div>
+            </section>
 
-                <!-- Probability Distribution Bars -->
-                <div class="prob-bars-container" id="probBarsContainer" style="margin-bottom: 18px; padding: 14px; background: rgba(15, 23, 42, 0.55); border-radius: var(--radius-sm); border: 1px solid var(--border-glass);">
-                  <div style="font-size: 0.78rem; font-weight: 700; color: #cbd5e1; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.04em;">Class Probabilities Breakdown</div>
-                  <div style="margin-bottom: 10px;">
-                    <div style="display: flex; justify-content: space-between; font-size: 0.76rem; margin-bottom: 3px;">
-                      <span>Renal Calculi (Stone):</span>
-                      <strong id="probStoneText" style="color: #f87171; font-family: 'JetBrains Mono', monospace;">99.8%</strong>
-                    </div>
-                    <div style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
-                      <div id="probStoneBar" style="width: 99.8%; height: 100%; background: #ef4444; border-radius: 4px; transition: width 0.5s ease;"></div>
-                    </div>
-                  </div>
-                  <div>
-                    <div style="display: flex; justify-content: space-between; font-size: 0.76rem; margin-bottom: 3px;">
-                      <span>Normal Kidney Tissue:</span>
-                      <strong id="probNormalText" style="color: #34d399; font-family: 'JetBrains Mono', monospace;">0.2%</strong>
-                    </div>
-                    <div style="height: 6px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;">
-                      <div id="probNormalBar" style="width: 0.2%; height: 100%; background: #10b981; border-radius: 4px; transition: width 0.5s ease;"></div>
-                    </div>
-                  </div>
-                </div>
+            <section class="surface-card scan-results-card">
+              <div class="card-header-row"><div><span class="eyebrow">MODEL OUTPUT</span><h2 class="section-title" id="resultsCardTitle">Stone localization</h2></div><span class="demo-badge-subtle" id="resultsEngineBadge">YOLOv8 detection</span></div>
+              <p class="section-subtitle" id="resultsModelSubtext">Predictions and bounding boxes will appear here after backend inference.</p>
+              <div class="results-empty" id="resultsEmpty"><span class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg></span><h3>Awaiting CT scan</h3><p>Select an image and run analysis to see genuine model results.</p></div>
+              <div class="results-loading" id="resultsLoading" style="display:none"><span class="loading-orbit"><i></i><i></i><i></i></span><h3 id="loadingStepText">Running inference…</h3><div class="progress-bar-container"><div class="progress-bar-fill" id="scanProgressBar"></div></div><p class="loading-sub" id="loadingSubText">Uploading scan to the inference service.</p></div>
 
-                <!-- Optional Warning Banner for Non-CT/Excel Heuristics -->
-                <div id="heuristicWarningBox" style="display: none; margin-bottom: 18px; padding: 12px 14px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); border-radius: var(--radius-sm); font-size: 0.78rem; color: #fbbf24;">
-                  <strong>⚠️ Modality Warning:</strong> <span id="heuristicWarningText">Image does not match standard grayscale CT scan attenuation.</span>
-                </div>
-
-                <!-- Visual Scan Viewport -->
+              <div class="results-active" id="resultsActive" style="display:none">
+                <div class="verdict-banner" id="verdictBanner"><span class="verdict-icon-container" id="verdictIconContainer"></span><div class="verdict-info"><span class="verdict-subtitle" id="verdictSubtitle"></span><h3 class="verdict-title" id="verdictTitle"></h3><p class="verdict-desc" id="verdictDescription"></p></div><div class="confidence-chip" id="confidenceChip"><span class="chip-label">TOP CONFIDENCE</span><strong class="chip-value" id="confidenceValue">—</strong><span class="chip-note" id="confidenceNote"></span></div></div>
+                <div class="prob-bars-container" id="probBarsContainer" style="display:none"><h4>Class probabilities</h4><div class="prob-row"><span>Stone <strong id="probStoneText">—</strong></span><span class="prob-track"><i id="probStoneBar"></i></span></div><div class="prob-row"><span>Normal <strong id="probNormalText">—</strong></span><span class="prob-track"><i id="probNormalBar"></i></span></div></div>
+                <div id="heuristicWarningBox" class="heuristic-warning" style="display:none"><strong>Input warning</strong><span id="heuristicWarningText"></span></div>
                 <div class="localization-viewport">
-                  <div class="viewport-header">
-                    <span class="viewport-title">Input CT Reference Scan</span>
-                    <span style="font-size: 0.72rem; color: #94a3b8; font-family: 'JetBrains Mono', monospace;" id="scanIdDisplay">Scan ID: KG-XXXXXX</span>
-                  </div>
-                  <div class="canvas-wrapper" id="canvasWrapper">
-                    <img id="resultImagePreview" src="" alt="Analyzed CT Scan" class="result-img">
-                  </div>
+                  <div class="viewport-header"><div class="viewport-controls"><span class="viewport-title" id="viewportImgTitle">Annotated CT</span><div class="viewport-img-toggles" id="viewportImgToggles"><button type="button" class="btn-img-toggle active" id="btnToggleAnnotated">Annotated</button><button type="button" class="btn-img-toggle" id="btnToggleOriginal">Original</button></div></div><span class="scan-id" id="scanIdDisplay">Scan ID: —</span></div>
+                  <div class="canvas-wrapper" id="canvasWrapper"><img id="resultImagePreview" src="" alt="CT scan with model output" class="result-img"></div>
                 </div>
-
-                <!-- Telemetry & Detection Metrics -->
-                <div class="telemetry-grid">
-                  <div class="telemetry-item">
-                    <span class="tele-label">Model Architecture</span>
-                    <span class="tele-val">YOLOv8 Classification (clean_best.pt)</span>
-                  </div>
-                  <div class="telemetry-item">
-                    <span class="tele-label">Target Classes</span>
-                    <span class="tele-val font-mono">0: normal, 1: stone</span>
-                  </div>
-                  <div class="telemetry-item">
-                    <span class="tele-label">Inference Latency</span>
-                    <span class="tele-val font-mono" id="teleLatency">22.4 ms</span>
-                  </div>
-                  <div class="telemetry-item">
-                    <span class="tele-label">Validation Engine</span>
-                    <span class="tele-val text-warning" id="teleStatus" style="color: #34d399;">Model Inference Verified</span>
-                  </div>
-                </div>
-
-                <!-- Post-Analysis Actions -->
-                <div class="results-actions">
-                  <button type="button" class="btn btn-primary btn-sm" id="btnDownloadPdf" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
-                    Download PDF Report
-                  </button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Export JSON
-                  </button>
-                  <button type="button" class="btn btn-secondary btn-sm" id="btnResetScan">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
-                    New Scan
-                  </button>
-                </div>
+                <div class="stones-findings-card" id="localizedStonesCard" style="display:none"><div class="findings-header"><h3 class="findings-title">Per-slice detections</h3><span class="findings-count-badge" id="findingsCountBadge">0</span></div><div class="table-scroll"><table class="stones-table"><thead><tr><th>Stone ID</th><th>Bounding box [x1, y1, x2, y2]</th><th>Dimensions</th><th>Area</th><th>Confidence</th></tr></thead><tbody id="stonesTableBody"></tbody></table></div></div>
+                <div class="telemetry-grid"><div class="telemetry-item"><span class="tele-label">Model</span><strong class="tele-val" id="teleModelArch">—</strong></div><div class="telemetry-item"><span class="tele-label">Target class</span><strong class="tele-val" id="teleTargetClass">—</strong></div><div class="telemetry-item"><span class="tele-label">Inference latency</span><strong class="tele-val font-mono" id="teleLatency">—</strong></div><div class="telemetry-item"><span class="tele-label">Inference status</span><strong class="tele-val" id="teleStatus">—</strong></div></div>
+                <div class="timing-breakdown" style="display:none;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:0.5rem;padding:0.75rem 0;border-top:1px solid var(--border);margin-top:0.5rem;"></div>
+                <div id="multiModelResults" style="display:none;margin-top:1rem;"></div>
+                <div class="results-actions"><button type="button" class="btn btn-primary btn-sm" id="btnDownloadPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6m-8 3v7m-3-3 3 3 3-3"/></svg>Download PDF report</button><button type="button" class="btn btn-secondary btn-sm" id="btnExportJson">Export JSON</button><button type="button" class="btn btn-secondary btn-sm" id="btnResetScan">Clear / new scan</button></div>
               </div>
-            </div>
+            </section>
           </div>
         </section>
 
-        <!-- ================= SECTION 3: SCAN HISTORY ================= -->
         <section id="tab-history" class="tab-pane">
-          <div class="glass-card history-card">
-            <div class="card-header-row">
-              <div>
-                <h3 class="section-title">Scan History Log</h3>
-                <p class="section-subtitle">Local record of analyzed CT scans and simulated YOLOv8 predictions.</p>
-              </div>
-              <div class="history-controls">
-                <div class="filter-group">
-                  <button class="btn-filter active" data-filter="all">All</button>
-                  <button class="btn-filter" data-filter="stone">Stones</button>
-                  <button class="btn-filter" data-filter="normal">Normal</button>
-                </div>
-                <button class="btn btn-outline-danger btn-sm" id="btnClearHistory">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-                  Clear Log
-                </button>
-              </div>
-            </div>
-
-            <!-- Table Container -->
-            <div class="history-table-wrapper">
-              <table class="history-table">
-                <thead>
-                  <tr>
-                    <th>Scan Preview</th>
-                    <th>Scan ID / File</th>
-                    <th>Date & Timestamp</th>
-                    <th>Simulated Result</th>
-                    <th>Simulated Conf. (Demo)</th>
-                    <th>Mode</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="historyTableBody">
-                  <!-- Injected via JavaScript -->
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Empty History State -->
-            <div class="history-empty" id="historyEmpty" style="display: none;">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-              <h4>No Scan Records Found</h4>
-              <p>Analyze your first CT scan to start populating your diagnostic history log.</p>
-            </div>
+          <div class="page-heading compact-heading"><div><span class="eyebrow">BACKEND RECORDS</span><h1>Scan history</h1><p>Saved scans and predictions returned by the connected database.</p></div><button class="btn btn-outline-danger btn-sm" id="btnClearHistory">Clear history</button></div>
+          <div class="surface-card history-card">
+            <div class="history-controls"><div class="filter-group"><button class="btn-filter active" data-filter="all">All scans</button><button class="btn-filter" data-filter="stone">Stone-positive</button><button class="btn-filter" data-filter="normal">Zero detections</button></div><span id="historyRecordCount" class="history-count-label"></span></div>
+            <div class="history-table-wrapper"><table class="history-table"><thead><tr><th>Scan</th><th>Scan ID / file</th><th>Date & time</th><th>Prediction</th><th>Confidence</th><th>Status</th><th>Actions</th></tr></thead><tbody id="historyTableBody"></tbody></table></div>
+            <div class="history-empty" id="historyEmpty" style="display:none"><span class="empty-icon">⌕</span><h3 id="historyEmptyTitle">No scan records</h3><p id="historyEmptyMessage">Analyze a CT image to populate backend history.</p></div>
+            <div class="history-error" id="historyError" style="display:none" role="alert"></div>
           </div>
         </section>
 
-        <!-- ================= SECTION 4: ABOUT ================= -->
+        <section id="tab-performance" class="tab-pane">
+          <div class="page-heading compact-heading"><div><span class="eyebrow">OBSERVED MODEL ACTIVITY</span><h1>Model performance</h1><p>Operational summaries derived only from saved backend predictions.</p></div></div>
+          <div class="metrics-grid performance-metrics"><article class="metric-card surface-card"><span class="metric-icon blue">ms</span><div><span class="metric-label">Mean inference latency</span><strong class="metric-value" id="performanceLatency">—</strong><span class="metric-note">Recorded scan history</span></div></article><article class="metric-card surface-card"><span class="metric-icon teal">%</span><div><span class="metric-label">Mean confidence</span><strong class="metric-value" id="performanceConfidence">—</strong><span class="metric-note">Available recorded predictions</span></div></article><article class="metric-card surface-card"><span class="metric-icon critical">Σ</span><div><span class="metric-label">Recorded detections</span><strong class="metric-value" id="performanceDetections">—</strong><span class="metric-note">Detection payloads in available history</span></div></article></div>
+          <article class="surface-card performance-card"><div class="section-header"><div><span class="eyebrow">HISTORY DISTRIBUTION</span><h2>Observed scan outcomes</h2></div></div><div class="activity-chart activity-chart-large" id="performanceChart" role="img" aria-label="Scan outcomes based on backend history"></div><div class="chart-legend"><span><i class="legend-positive"></i> Stone-positive</span><span><i class="legend-negative"></i> Zero detections</span><span><i class="legend-uncertain"></i> Uncertain</span><span><i class="legend-other"></i> Other</span></div><p class="data-caveat">These figures describe the available scan records and are not measures of diagnostic accuracy, sensitivity, or clinical efficacy. Ground-truth labels are not available through the current API.</p></article>
+        </section>
+
+        <section id="tab-reports" class="tab-pane">
+          <div class="page-heading compact-heading"><div><span class="eyebrow">GENERATED FROM SAVED SCANS</span><h1>Reports</h1><p>Download PDF summaries generated by the backend for recorded scans.</p></div><button class="btn btn-secondary" data-open-tab="history">View scan history</button></div>
+          <div class="surface-card reports-card"><div class="section-header"><div><span class="eyebrow">PDF REPORTS</span><h2>Available scan reports</h2></div><span class="status-label">Backend generated</span></div><div id="reportsList" class="reports-list"></div><div class="history-empty" id="reportsEmpty"><span class="empty-icon">▤</span><h3>No reports available</h3><p>PDF reports will appear here after a scan is recorded by the backend.</p><button class="btn btn-primary" data-open-tab="scan">Analyze a CT scan</button></div></div>
+        </section>
+
+        <section id="tab-settings" class="tab-pane">
+          <div class="page-heading compact-heading"><div><span class="eyebrow">PREFERENCES</span><h1>Settings</h1><p>Configure the workstation display and local backend preferences.</p></div></div>
+          <div class="settings-grid">
+            <article class="surface-card settings-card"><div class="section-header"><div><span class="eyebrow">APPEARANCE</span><h2>Display theme</h2></div></div><p>Choose a light or dark clinical workstation theme.</p><button type="button" class="btn btn-secondary" id="btnThemeToggle" aria-pressed="false">Switch to dark theme</button></article>
+            <article class="surface-card settings-card"><div class="section-header"><div><span class="eyebrow">LOCAL SYSTEM</span><h2>Workflow status</h2></div></div><div class="system-row"><span>Backend</span><strong>FastAPI local service</strong></div><div class="system-row"><span>Model</span><strong>YOLOv8 detector · detect_best.pt</strong></div><div class="system-row"><span>Runtime</span><strong>Local inference</strong></div></article>
+          </div>
+          <div class="disclaimer-callout"><span aria-hidden="true">!</span><span>Research prototype only. Not intended for medical diagnosis.</span></div>
+        </section>
+
         <section id="tab-about" class="tab-pane">
-          <div class="about-container">
-            <!-- Project Header Card -->
-            <div class="glass-card about-hero">
-              <span class="demo-tag">ACADEMIC RESEARCH PROJECT</span>
-              <h2 class="about-title">Kidney Guard</h2>
-              <p class="about-lead">
-                AI-Based Kidney Stone Detection and Localization Using YOLOv8
-              </p>
-              <div class="academic-badge-row">
-                <span class="tech-pill">Deep Learning</span>
-                <span class="tech-pill">Ultralytics YOLOv8</span>
-                <span class="tech-pill">Computer Vision</span>
-                <span class="tech-pill">Medical Imaging</span>
-                <span class="tech-pill">PyTorch</span>
-              </div>
-            </div>
-
-            <!-- Grid: Methodology and Features -->
-            <div class="about-grid">
-              <div class="glass-card">
-                <div class="about-card-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
-                </div>
-                <h3 class="about-card-title">Clinical Context & Motivation</h3>
-                <p class="about-card-text">
-                  Kidney stone disease (nephrolithiasis) affects roughly 1 in 10 individuals globally. Timely detection, stone burden estimation, and anatomical localization are critical for guiding therapy (e.g., extracorporeal shock wave lithotripsy vs. ureteroscopy). Kidney Guard automates bounding box localization to streamline diagnostic workflows.
-                </p>
-              </div>
-
-              <div class="glass-card">
-                <div class="about-card-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-                </div>
-                <h3 class="about-card-title">YOLOv8 Architecture</h3>
-                <p class="about-card-text">
-                  Unlike multi-stage detectors, YOLOv8 utilizes an anchor-free split-head framework coupled with a modified CSPDarknet backbone. This delivers real-time inference latency under 30ms while preserving high mean Average Precision (mAP) for small-to-medium calcification densities in non-contrast CT scans.
-                </p>
-              </div>
-
-              <div class="glass-card">
-                <div class="about-card-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                </div>
-                <h3 class="about-card-title">Dataset & Splits</h3>
-                <p class="about-card-text">
-                  The project repository structures standardized medical image directories (Train, Validation, and Test splits) for images and normalized YOLO label coordinates. Preprocessing handles intensity normalization and bounding box scaling.
-                </p>
-              </div>
-
-              <div class="glass-card">
-                <div class="about-card-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                </div>
-                <h3 class="about-card-title">Integration Roadmap</h3>
-                <p class="about-card-text">
-                  The current frontend represents the UI prototype operating in <strong>DEMO Mode</strong>. The next developmental milestones include training on Google Colab GPU, exporting weights (<span class="font-mono">best.pt</span>), and integrating the Python FastAPI backend.
-                </p>
-              </div>
-            </div>
-
-            <!-- Mandatory Research Disclaimer Box -->
-            <div class="glass-card disclaimer-box-card">
-              <div class="disclaimer-header">
-                <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-                <h4>Academic & Ethical Disclaimer</h4>
-              </div>
-              <p class="disclaimer-highlight">
-                "Research prototype only. Not intended for medical diagnosis."
-              </p>
-              <p class="disclaimer-body">
-                Kidney Guard is developed exclusively for academic, engineering, and educational exploration of deep learning object detection on medical imaging datasets. It has not undergone clinical trials, FDA/CE regulatory verification, or radiological validation. Under no circumstances should output from this software be utilized for clinical treatment decisions, differential diagnosis, or independent medical triage.
-              </p>
-            </div>
-          </div>
+          <div class="page-heading compact-heading"><div><span class="eyebrow">ABOUT KIDNEY GUARD</span><h1>Methodology</h1><p>Research tooling for kidney stone detection and localization in CT imagery.</p></div></div>
+          <div class="about-grid"><article class="surface-card about-card"><span class="metric-icon blue">01</span><h2>YOLOv8 detection</h2><p>The connected FastAPI service runs object detection and returns model-generated bounding boxes, confidence scores, and annotated images.</p></article><article class="surface-card about-card"><span class="metric-icon teal">02</span><h2>SAHI inference</h2><p>Slicing-aided inference can be enabled for comparison with standard whole-image YOLO inference when supported by the service.</p></article><article class="surface-card about-card"><span class="metric-icon amber">03</span><h2>Local workflow</h2><p>Scan uploads, results, history, and reports all run through the local backend workstream without external inference APIs.</p></article><article class="surface-card disclaimer-box-card"><h2>Research & safety notice</h2><p>Research prototype only. Not intended for medical diagnosis. Output has not been validated for clinical decision-making.</p></article></div>
         </section>
-
       </div>
     </main>
   </div>
 
-  <!-- Detail Modal for History Inspection -->
-  <div class="modal-backdrop" id="detailModal" style="display: none;">
-    <div class="glass-card modal-content">
-      <div class="modal-header">
-        <h3 id="modalScanTitle">Scan Details</h3>
-        <button type="button" class="btn-close-modal" id="btnCloseModal">&times;</button>
-      </div>
-      <div class="modal-body" id="modalScanBody">
-        <!-- Injected via JavaScript -->
-      </div>
+  <div class="modal-backdrop" id="detailModal" style="display:none">
+    <div class="surface-card modal-content" role="dialog" aria-modal="true" aria-labelledby="modalScanTitle"><div class="modal-header"><h2 id="modalScanTitle">Scan details</h2><button type="button" class="btn-close-modal" id="btnCloseModal" aria-label="Close dialog">&times;</button></div><div class="modal-body" id="modalScanBody"></div></div>
+  </div>
+  <div class="compare-modal-backdrop" id="compareModal" style="display:none">
+    <div class="surface-card compare-modal-content" role="dialog" aria-modal="true" aria-labelledby="compareTitle"><div class="compare-header"><div><span class="eyebrow">INFERENCE COMPARISON</span><h2 id="compareTitle">Standard YOLO vs SAHI</h2></div><button type="button" class="btn-close-modal" id="btnCloseCompareModal" aria-label="Close comparison">&times;</button></div>
+      <div class="compare-columns-grid"><article class="compare-col"><span class="compare-badge yolo">Standard YOLO</span><h3>Whole-image inference</h3><div class="compare-stat-row"><span>Detections</span><strong id="compYoloCount">—</strong></div><div class="compare-meter"><i id="compYoloMeter"></i></div><div class="compare-stat-row"><span>Latency</span><strong id="compYoloTime">—</strong></div></article><article class="compare-col"><span class="compare-badge sahi">SAHI</span><h3>Sliced inference</h3><div class="compare-stat-row"><span>Detections</span><strong id="compSahiCount">—</strong></div><div class="compare-meter"><i id="compSahiMeter"></i></div><div class="compare-stat-row"><span>Latency</span><strong id="compSahiTime">—</strong></div></article></div>
+      <div class="compare-summary-bar"><div><span>Detection count difference</span><strong id="compDeltaStones">—</strong></div><div><span>Latency difference</span><strong id="compLatencyDelta">—</strong></div></div>
     </div>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>

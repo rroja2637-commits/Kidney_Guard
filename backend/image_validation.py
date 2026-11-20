@@ -7,8 +7,9 @@ Provides multi-stage validation for uploaded medical scans:
 """
 
 from pathlib import Path
-from typing import Tuple, Dict, Any, Optional
+from typing import Tuple, Dict, Any, Optional, List
 import io
+import numpy as np
 from PIL import Image, ImageStat
 
 # Allowed image extensions (case-insensitive)
@@ -81,53 +82,114 @@ def decode_and_validate_image(file_bytes: bytes) -> Tuple[bool, Optional[Image.I
 
 def inspect_ct_heuristics(image: Image.Image) -> Dict[str, Any]:
     """
-    Inspects image characteristics to detect potential Out-of-Distribution (OOD) inputs,
-    such as Excel screenshots, text documents, or colorful everyday photographs.
-    
-    Diagnostic heuristics applied:
-    1. Color Channel Saturation: Medical CT scans are grayscale; R, G, B are nearly identical.
-    2. Border / Corner Intensity: Axial abdominal CT scans have a dark surrounding scanner field.
-       Excel sheets and documents have white (near 255) borders.
+    Inspects image characteristics to detect Out-of-Distribution (OOD) inputs,
+    such as Excel spreadsheets, office documents, UI screenshots, or everyday photographs.
+
+    Medical CT Domain Characteristics:
+    - Grayscale pixel values: Axial/coronal abdominal CT scans are single-channel / grayscale.
+      Inter-channel RGB difference is near zero (< 1.0).
+    - Dark scanner background: Scans have an elliptical patient silhouette surrounded
+      by black air/scanner margins (border mean intensity < 50, dark fraction > 25%).
+    - Low inverted white fraction: Documents/spreadsheets have large white regions (> 20%),
+      whereas CT scans only show white for small cortical bone or calculus pixels (< 15%).
+
+    Returns a diagnostic report dictionary with decision flags and explanatory warnings.
     """
     rgb_image = image.convert("RGB")
-    width, height = rgb_image.size
+    arr = np.array(rgb_image, dtype=np.float32)
+    h, w, _ = arr.shape
 
-    # 1. Color saturation check: compute mean inter-channel difference
-    # For a genuine grayscale CT, |R - G| + |G - B| + |B - R| is close to 0.
-    stat = ImageStat.Stat(rgb_image)
-    r_mean, g_mean, b_mean = stat.mean[0], stat.mean[1], stat.mean[2]
-    color_diff = abs(r_mean - g_mean) + abs(g_mean - b_mean) + abs(b_mean - r_mean)
+    # 1. Color divergence check: mean per-pixel inter-channel distance
+    # For genuine CT (grayscale), R = G = B, so color_diff is < 0.2
+    color_diff = float(np.mean(
+        np.abs(arr[:, :, 0] - arr[:, :, 1]) +
+        np.abs(arr[:, :, 1] - arr[:, :, 2]) +
+        np.abs(arr[:, :, 2] - arr[:, :, 0])
+    ))
 
-    # 2. Border/Corner brightness check:
-    # Sample corner patches (top-left, top-right, bottom-left, bottom-right)
-    patch_w = max(4, int(width * 0.08))
-    patch_h = max(4, int(height * 0.08))
+    # 2. Border & corner luminance check:
+    # Sample outer 5% margins on all four sides
+    bw = max(2, int(w * 0.05))
+    bh = max(2, int(h * 0.05))
+    top = arr[:bh, :, :]
+    bot = arr[-bh:, :, :]
+    left = arr[:, :bw, :]
+    right = arr[:, -bw:, :]
+    border_pixels = np.concatenate([
+        top.reshape(-1, 3),
+        bot.reshape(-1, 3),
+        left.reshape(-1, 3),
+        right.reshape(-1, 3)
+    ], axis=0)
+    border_mean = float(np.mean(border_pixels))
 
+    # Check the 4 corner patches individually
     corners = [
-        rgb_image.crop((0, 0, patch_w, patch_h)),
-        rgb_image.crop((width - patch_w, 0, width, patch_h)),
-        rgb_image.crop((0, height - patch_h, patch_w, height)),
-        rgb_image.crop((width - patch_w, height - patch_h, width, height)),
+        float(np.mean(arr[:bh, :bw, :])),
+        float(np.mean(arr[:bh, -bw:, :])),
+        float(np.mean(arr[-bh:, :bw, :])),
+        float(np.mean(arr[-bh:, -bw:, :]))
     ]
-    corner_means = [ImageStat.Stat(c.convert("L")).mean[0] for c in corners]
-    avg_corner_brightness = sum(corner_means) / len(corner_means)
+    max_corner = float(max(corners))
 
-    is_high_color = color_diff > 25.0
-    is_bright_border = avg_corner_brightness > 210.0  # Common in Excel screenshots / docs
+    # 3. Overall intensity distribution
+    gray = np.mean(arr, axis=2)
+    img_mean = float(np.mean(gray))
+    dark_frac = float(np.mean(gray < 35.0))   # CT air/scanner background (< 35)
+    bright_frac = float(np.mean(gray > 215.0)) # White page/cell background (> 215)
 
-    suspected_non_ct = is_high_color or is_bright_border
-    warning_reasons = []
+    # Decision heuristics
+    warning_reasons: List[str] = []
 
+    # Heuristic A: Color saturation
+    is_high_color = color_diff > 5.0
     if is_high_color:
-        warning_reasons.append("High color saturation detected (Abdominal CT scans are typically grayscale).")
+        warning_reasons.append(
+            f"High color saturation detected (inter-channel divergence: {color_diff:.1f} > 5.0). "
+            f"Abdominal CT scans are strictly grayscale."
+        )
+
+    # Heuristic B: Border/Corner Brightness
+    is_bright_border = (border_mean > 65.0) or (max_corner > 180.0)
     if is_bright_border:
-        warning_reasons.append("Bright outer borders detected (Typical of screenshots or documents, whereas CT scans feature dark scanner backgrounds).")
+        warning_reasons.append(
+            f"Bright outer border or corner detected (border mean: {border_mean:.1f}, max corner: {max_corner:.1f}). "
+            f"Abdominal CT scans feature dark scanner backgrounds (typically < 40.0)."
+        )
+
+    # Heuristic C: Document/Spreadsheet Luminance Profile
+    is_document_like = (bright_frac > 0.20) or (img_mean > 125.0)
+    if is_document_like:
+        warning_reasons.append(
+            f"Spreadsheet or document luminance profile detected "
+            f"(bright pixel fraction: {bright_frac:.1%}, overall mean brightness: {img_mean:.1f}). "
+            f"Medical CT scans feature predominantly dark parenchyma (typical mean < 80.0)."
+        )
+
+    # Heuristic D: Missing CT Air/Scanner Field
+    lacks_dark_background = dark_frac < 0.15
+    if lacks_dark_background:
+        warning_reasons.append(
+            f"Lacks characteristic dark scanner field (dark background fraction: {dark_frac:.1%} < 15.0%)."
+        )
+
+    suspected_non_ct = is_high_color or is_bright_border or is_document_like or lacks_dark_background
+    is_valid_ct_candidate = not suspected_non_ct
 
     return {
+        "is_valid_ct_candidate": is_valid_ct_candidate,
         "suspected_non_ct": suspected_non_ct,
         "is_high_color": is_high_color,
         "is_bright_border": is_bright_border,
-        "color_diff": round(color_diff, 2),
-        "corner_brightness": round(avg_corner_brightness, 2),
+        "is_document_like": is_document_like,
+        "lacks_dark_background": lacks_dark_background,
+        "metrics": {
+            "color_diff": round(color_diff, 2),
+            "border_mean": round(border_mean, 2),
+            "max_corner": round(max_corner, 2),
+            "img_mean": round(img_mean, 2),
+            "bright_frac": round(bright_frac, 4),
+            "dark_frac": round(dark_frac, 4)
+        },
         "warnings": warning_reasons
     }
